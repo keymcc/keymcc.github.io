@@ -7,6 +7,15 @@ export const MC5_FAKE_LOGS = [
   "> Đang hợp nhất mã cấp phép cuối cùng..."
 ];
 
+function formatVb15(value) {
+  const digits = BigInt(value).toString();
+  if (digits.length <= 15) {
+    return digits;
+  }
+  const kept = BigInt(digits.slice(0, 15)) + (digits[15] >= '5' ? 1n : 0n);
+  return kept.toString().padEnd(digits.length, '0');
+}
+
 function generateMitaco5Key(rawSerial) {
   let numericStr = '';
   for (let char of rawSerial) {
@@ -16,10 +25,7 @@ function generateMitaco5Key(rawSerial) {
   if (isNaN(sn)) {
     return { error: 'Serial phải là số' };
   }
-  const base = sn * 2006;
-  const C_last = (sn % 10 * 4) % 10;
-  const C = 7937740 + C_last - 10 * Math.floor(C_last / 8);
-  return { key: String(base + C) };
+  return { key: formatVb15((sn + 1978 + 1979) * 2006) };
 }
 
 export const MC5_MACHINE = {

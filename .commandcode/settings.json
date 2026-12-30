@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ida-pro__*",
+      "mcp__ida-pro__lookup_funcs",
+      "mcp__ida-pro__py_eval",
+      "mcp__ida-pro__decompile",
+      "mcp__ida-pro__disasm"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
